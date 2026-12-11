@@ -12,4 +12,5 @@ String encodeTelemetry(const TelemetryData& data){
     message += " ,";
     message += String(data.bmp180Pressure);
     
+    return message;
 }

@@ -14,45 +14,12 @@ public:
     int allInitialized = false;
     int allUpdated = false;
 
-    bool addSensor(SensorInterface& sensor) {
-        if (sensorCount >= MAX_SENSOR){
-            return false;
-        }
+    bool addSensor(SensorInterface& sensor);
 
-        sensors[sensorCount] = &sensor;
-        sensorCount++;
+    bool init();
 
-        return true;
-    }
+    bool update();
 
-    bool init() {
-        for (int i = 0; i < sensorCount; i++) {
-
-            bool initialized = sensors[i] -> init();
-
-            if (!initialized) {
-                allInitialized = false;
-            }
-        }
-        return allInitialized;
-    }
-
-    bool update() {
-        for (int i = 0; i < sensorCount; i++) {
-
-            bool updated = sensors[i] -> update();
-
-            if (!updated) {
-                allUpdated = false;
-            }
-        }
-        return allUpdated;
-    }
-
-    void collectTelemetary(TelemetryData& data) {
-        for (int i = 0; i < sensorCount; i++) {
-            sensors[i] -> writeTelemetryData(data);
-        }
-    }
+    void collectTelemetary(TelemetryData& data);
 };
 

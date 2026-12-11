@@ -1,0 +1,2 @@
+write sensorManager.cpp split it from .h; //FINISHED
+telemetryData rebuild with map;

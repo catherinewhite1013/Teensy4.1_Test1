@@ -1,3 +1,5 @@
+#pragma once
+
 #include "interface/SensorInterface.h"
 #include <SFE_BMP180.h>
 

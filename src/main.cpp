@@ -13,17 +13,17 @@ Communication communication;
 
 //storage
 
-System system(sensorManager, communication);
+System mainSystem(sensorManager, communication);
 
 void setup() {
     
   sensorManager.addSensor(bmp180);
 
-  system.init();
+  mainSystem.init();
 }
 
 void loop() {
     
-  system.update();
+  mainSystem.update();
 }
 

@@ -24,6 +24,8 @@ void System::update(){
         return;
     }
 
+    lastUpdateTime = millis();
+
     TelemetryData data;
 
     data.sequence = sequence++;

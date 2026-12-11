@@ -4,6 +4,8 @@ bool SensorBMP180::init(){
 
     initialized = BMP180.begin();
     healthy = initialized;
+
+    return healthy;
 }
 
 bool SensorBMP180::update(){
