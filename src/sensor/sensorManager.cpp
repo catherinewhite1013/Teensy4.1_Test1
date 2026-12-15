@@ -1,44 +1,48 @@
 #include "SensorManager.h"
 
-bool SensorManager::addSensor(SensorInterface& sensor) {
-        if (sensorCount >= MAX_SENSOR){
-            return false;
-        }
-
-        sensors[sensorCount] = &sensor;
-        sensorCount++;
-
-        return true;
+bool SensorManager::addSensor(SensorInterface &sensor){
+    if (sensorCount >= MAX_SENSOR){
+        return false;
     }
 
-    bool SensorManager::init() {
-        for (int i = 0; i < sensorCount; i++) {
+    sensors[sensorCount] = &sensor;
+    sensorCount++;
 
-            bool initialized = sensors[i] -> init();
+    return true;
+}
 
-            if (!initialized) {
-                allInitialized = false;
-            } else{
-                allInitialized = true;
-            }
-        }
-        return allInitialized;
-    }
+bool SensorManager::init(){
 
-    bool SensorManager::update() {
-        for (int i = 0; i < sensorCount; i++) {
+    allInitialized = true;
 
-            bool updated = sensors[i] -> update();
+    for (int i = 0; i < sensorCount; i++){
 
-            if (!updated) {
-                allUpdated = false;
-            }
-        }
-        return allUpdated;
-    }
+        bool initialized = sensors[i]->init();
 
-    void SensorManager::collectTelemetary(TelemetryData& data) {
-        for (int i = 0; i < sensorCount; i++) {
-            sensors[i] -> writeTelemetryData(data);
+        if (!initialized){
+            allInitialized = false;
         }
     }
+    return allInitialized;
+}
+
+bool SensorManager::update(){
+
+    allUpdated = true;
+
+    for (int i = 0; i < sensorCount; i++){
+
+        bool updated = sensors[i]->update();
+
+        if (!updated){
+            allUpdated = false;
+        }
+    }
+    return allUpdated;
+}
+
+void SensorManager::collectTelemetry(TelemetryData &data){
+    for (int i = 0; i < sensorCount; i++){
+        sensors[i]->writeTelemetryData(data);
+    }
+}

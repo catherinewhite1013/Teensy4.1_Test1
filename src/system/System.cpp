@@ -1,6 +1,5 @@
 #include "System.h"
 #include "communication/TelemetryEncoder.h"
-#include <Arduino.h>
 
 System::System(SensorManager& sensorManager,
                CommInterface& communication

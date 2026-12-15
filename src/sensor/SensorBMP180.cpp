@@ -5,6 +5,10 @@ bool SensorBMP180::init(){
     initialized = BMP180.begin();
     healthy = initialized;
 
+    if (!healthy){
+        errorCode = "init failed";
+    }
+    
     return healthy;
 }
 

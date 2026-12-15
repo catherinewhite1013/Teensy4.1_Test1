@@ -20,6 +20,6 @@ public:
 
     bool update();
 
-    void collectTelemetary(TelemetryData& data);
+    void collectTelemetry(TelemetryData& data);
 };
 
