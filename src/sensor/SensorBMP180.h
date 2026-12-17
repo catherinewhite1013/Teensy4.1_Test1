@@ -12,16 +12,16 @@ private:
 
     bool initialized = false;
     bool healthy = false;
-    String errorCode = "none";   //  
+    String errorCode = "none";
 
 public:
     bool init() override;
 
     bool update() override;
 
-    bool isHealthy() const override;
-
     void writeTelemetryData(TelemetryData& data) const override;
+
+    bool isHealthy() const override;
 
     double getTemperature() const;
 

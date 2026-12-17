@@ -64,12 +64,12 @@ bool SensorBMP180::update(){
 }
 
 void SensorBMP180::writeTelemetryData(TelemetryData& data) const{
-    data.bmp180Valid = healthy;
-    if (data.bmp180Valid){
-        data.bmp180Temperature = temperature;
-        data.bmp180Pressure = pressure;
+    data.BMP180.bmp180Valid = healthy;
+    if (data.BMP180.bmp180Valid){
+        data.BMP180.bmp180Temperature = temperature;
+        data.BMP180.bmp180Pressure = pressure;
         
-        data.bmp180ErrorCode = errorCode;
+        data.BMP180.bmp180ErrorCode = errorCode;
     }
 }
 

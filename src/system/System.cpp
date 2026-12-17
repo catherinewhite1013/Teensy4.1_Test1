@@ -31,7 +31,7 @@ void System::update(){
     data.upTime = millis();
     
     sensorManager.update();
-    sensorManager.collectTelemetary(data);
+    sensorManager.collectTelemetry(data);
     //A blank for communication and storage function( Someday, somehow, it'll be here (: )
     String message = encodeTelemetry(data);
 

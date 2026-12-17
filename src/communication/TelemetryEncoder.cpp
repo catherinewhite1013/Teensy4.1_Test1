@@ -4,13 +4,13 @@ String encodeTelemetry(const TelemetryData& data){
     
     String message = "";
 
-    message += String(data.bmp180Valid);
+    message += String(data.BMP180.bmp180Valid);
     message += " ,";
-    message += String(data.bmp180ErrorCode);
+    message += String(data.BMP180.bmp180ErrorCode);
     message += " ,";
-    message += String(data.bmp180Temperature);
+    message += String(data.BMP180.bmp180Temperature);
     message += " ,";
-    message += String(data.bmp180Pressure);
+    message += String(data.BMP180.bmp180Pressure);
     
     return message;
 }

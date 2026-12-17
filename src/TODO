@@ -1,2 +1,4 @@
 write sensorManager.cpp split it from .h; //FINISHED
-telemetryData rebuild with map;
+telemetryData rebuild with enum;
+A way to bypass broken sensor FIXME: emergency;
+log who dies and when;
